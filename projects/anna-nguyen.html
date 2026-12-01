@@ -23,9 +23,16 @@
 <body>
 	<header class="site-header">
 		<div class="header-inner">
-		<a href="../index.html" class="back-home">← Darren Ma</a>
-		<button class="theme-toggle" id="theme-toggle" type="button">Theme</button>
+			<a href="../index.html" class="back-home">← Darren Ma</a>
+			<button class="theme-toggle" id="theme-toggle" type="button">Theme</button>
 		</div>
+
+		<nav class="site-nav" aria-label="Main">
+			<ul>
+				<li><a href="../index.html">Home</a></li>
+				<li><a href="../resume.html">Resume</a></li>
+			</ul>
+		</nav>
 	</header>
 
 	<main class="project-page">
@@ -76,20 +83,40 @@
 		<section>
 			<h2>My Contributions</h2>
 			<ul>
-				<li>Developed the core visual novel component of the game using Ink</li>
-				<li>Built the dialogue system that drives testimony and cross-examination</li>
-				<li>Implemented the "present evidence" mechanic during the court proceedings</li>
-				<li>Led code reviews and managed the Git workflow for the team</li>
+				<li>Architected the core visual novel engine in Unity 2D (C#), integrating the Ink narrative scripting language to decouple story logic from UI rendering.</li>
+				<li>Built a state-driven dialogue and cross-examination system supporting branching witness testimonies, dialogue loops, and mid-conversation interrupts.</li>
+				<li>Engineered the Court Record and evidence-presentation pipeline, connecting UI item selection to Ink variables and conditional story branches.</li>
+				<li>Led technical direction for a 4-person team—managing Git branching/merging workflows, resolving merge conflicts, and reviewing pull requests.</li>
 			</ul>
 		</section>
 
 		<section>
-			<h2>Technical Breakdown</h2>
-			<h3>Dialogue system</h3>
-			<p>The problem, your approach, and the result. Mention data structures, patterns, or tools you used.</p>
+			<h3>Dialogue &amp; Narrative Architecture</h3>
+			<p>
+				To keep narrative scripting decoupled from game code, I integrated <strong>Ink</strong> 
+				into Unity and built a C# presentation layer to handle scene direction and dialogue polish:
+			</p>
+			<ul>
+				<li>
+					<strong>Custom Ink tag parsing:</strong> Built a parser to intercept inline metadata tags:
+					<ul>
+						<li>#expression dynamically swaps character poses mid-scene.</li>
+						<li>#bg transitions courtroom and investigation backgrounds.</li>
+					</ul>
+				</li>
+				<li><strong>Typewriter &amp; hurry-up controls:</strong> Engineered a coroutine-driven typewriter reveal with instant text-skip input.</li>
+				<li><strong>Character transitions:</strong> Implemented smooth sprite entry, exit, and pose-swap transitions synced to the active speaker.</li>
+			</ul>
 
-			<h3>Evidence and court flow</h3>
-			<p>Same format. Recruiters like seeing a problem you hit and how you solved it.</p>
+			<h3>Evidence &amp; Courtroom State Flow</h3>
+			<p>
+				Cross-examinations require tracking which statement the player is currently 
+				reading and validating whether a presented piece of evidence matches the expected 
+				contradiction. I implemented [a Court Record manager / ScriptableObject database] 
+				that syncs inventory state with Ink tags and external functions—triggering 
+				penalty logic on wrong guesses and advancing the trial state when the right 
+				evidence is presented.
+			</p>
 		</section>
 
 		<section>
