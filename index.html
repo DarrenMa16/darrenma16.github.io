@@ -94,11 +94,23 @@
 				<button class = "theme-toggle" id = "theme-toggle" type = "button">Theme</button>
 			</div>
 		</div>
-		
+
 		<!-- Site Navigation -->
 		<nav class="site-nav" aria-label="Main">
 			<ul>
 				<li><a href="index.html" aria-current="page">Home</a></li>
+				
+				<li class="has-dropdown">
+					<a href="index.html#projects">Projects</a>
+					<button class="dropdown-toggle" type="button"
+							aria-expanded="false" aria-controls="projects-menu"
+							aria-label="Show projects menu">▾</button>
+					<ul class="dropdown" id="projects-menu">
+						<li><a href="projects/anna-nguyen.html">Anna Nguyen</a></li>
+						<li><a href="projects/light-at-dusk.html">Light At Dusk</a></li>
+					</ul>
+				</li>
+
 				<li><a href="resume.html">Resume</a></li>
 			</ul>
 		</nav>
@@ -187,6 +199,7 @@
 	</main>
 
 	<script src="js/theme.js"></script>
+	<script src="js/nav.js"></script>
 </body>
 
 </html>

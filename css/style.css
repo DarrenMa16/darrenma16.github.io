@@ -462,14 +462,14 @@ a:focus-visible { color: var(--accent-hover); }
   border-top: 2px solid var(--border);
 }
 
-.site-nav ul {
+.site-nav > ul {
   display: flex;
   gap: 0.25rem;
   max-width: 900px;
   margin: 0 auto;
   padding: 0 1.5rem;
   list-style: none;
-  overflow-x: auto;          /* scrolls sideways on tiny screens instead of wrapping */
+  /* no overflow property at all */
 }
 
 .site-nav a {
@@ -493,6 +493,56 @@ a:focus-visible { color: var(--accent-hover); }
   font-weight: 700;
   border-bottom-color: var(--accent);
 }
+
+.has-dropdown {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.has-dropdown > a { padding-right: 0.25rem; }
+
+.dropdown-toggle {
+  padding: 0 0.75rem 0 0.25rem;
+  font: inherit;
+  color: var(--text);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.dropdown-toggle:hover,
+.dropdown-toggle:focus-visible { color: var(--accent-hover); }
+
+.dropdown-toggle[aria-expanded="true"] { color: var(--accent-text); }
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  min-width: 14rem;
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 0 0 8px 8px;
+}
+
+.dropdown.open { display: block; }
+
+.dropdown a {
+  padding: 0.6rem 1rem;
+  border-bottom: 0;
+  white-space: nowrap;
+}
+
+.dropdown a:hover,
+.dropdown a:focus-visible { background: var(--bg); }
 
 /* Photo Gallery */
 .gallery { position: relative; margin-top: 1.5rem; }
@@ -525,7 +575,7 @@ a:focus-visible { color: var(--accent-hover); }
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
+;
 }
 
 .gallery-slide figcaption {
@@ -595,5 +645,9 @@ a:focus-visible { color: var(--accent-hover); }
 
   .resume-layout { 
     grid-template-columns: 16rem 1fr; align-items: start; 
+  }
+
+    @media (hover: hover) {
+    .has-dropdown:hover .dropdown { display: block; }
   }
 }
