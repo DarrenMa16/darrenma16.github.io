@@ -100,39 +100,104 @@
 				<li>
 					<strong>Custom Ink tag parsing:</strong> Built a parser to intercept inline metadata tags:
 					<ul>
-						<li>#expression dynamically swaps character poses mid-scene.</li>
-						<li>#bg transitions courtroom and investigation backgrounds.</li>
+						<li><code>#expression</code> dynamically swaps character poses mid-scene.</li>
+						<li><code>#bg</code> transitions courtroom and investigation backgrounds.</li>
 					</ul>
 				</li>
 				<li><strong>Typewriter &amp; hurry-up controls:</strong> Engineered a coroutine-driven typewriter reveal with instant text-skip input.</li>
 				<li><strong>Character transitions:</strong> Implemented smooth sprite entry, exit, and pose-swap transitions synced to the active speaker.</li>
 			</ul>
-
+			
 			<h3>Evidence &amp; Courtroom State Flow</h3>
 			<p>
-				Cross-examinations require tracking which statement the player is currently 
-				reading and validating whether a presented piece of evidence matches the expected 
-				contradiction. I implemented [a Court Record manager / ScriptableObject database] 
-				that syncs inventory state with Ink tags and external functions—triggering 
-				penalty logic on wrong guesses and advancing the trial state when the right 
-				evidence is presented.
+				To drive courtroom cross-examinations without scattering validation rules across dialogue 
+				lines, I paired Ink state variables with a C# lookup structure:
 			</p>
+			<ul>
+				<li>
+					<strong>Statement &amp; phase tracking:</strong> Exposed Ink variables like <code>current_ce</code> 
+					and <code>current_statement</code> alongside <code>#mode</code> tags (<code>Normal</code>, 
+					<code>WitnessTestimony</code>, <code>CrossExamination</code>) so C# knows which testimony 
+					beat is active and when to enable evidence presentation.
+				</li>
+				<li>
+					<strong>2D contradiction lookup:</strong> Evaluated presented evidence against a 2D array 
+					mapping cross-examination phases and statement IDs to valid contradiction items—routing 
+					matching submissions to specific objection knots (such as <code>Objection_CE1_L4</code>) 
+					and invalid ones to fallback <code>WrongObjection</code> sequences.
+				</li>
+				<li>
+					<strong>Multi-phase testimony progression:</strong> Connected successful objections to 
+					follow-up testimonies and updated cross-examination loops so players progress step-by-step 
+					as new contradictions emerge.
+				</li>
+			</ul>
+		</section>
+
+		<section id="media">
+			<h2>Media</h2>
+
+			<div class="gallery" role="group" aria-roledescription="carousel"
+				aria-label="Anna Nguyen screenshots">
+
+				<div class="gallery-track" tabindex="0">
+
+				<figure class="gallery-slide">
+					<img src="../images/anna/screenshot-1.png"
+						alt="Courtroom scene during cross-examination"
+						width="1280" height="720">
+					<figcaption>Meet our client Nadine.</figcaption>
+				</figure>
+
+				<figure class="gallery-slide">
+					<img src="../images/anna/screenshot-2.png"
+						alt="Investigation scene with evidence highlighted"
+						width="1280" height="720" loading="lazy">
+					<figcaption>Meet the cast of characters.</figcaption>
+				</figure>
+
+				<figure class="gallery-slide">
+					<img src="../images/anna/screenshot-3.png"
+						alt="Court Record evidence menu"
+						width="1280" height="720" loading="lazy">
+					<figcaption>Talk to witnesses to get to know their motives and desires.</figcaption>
+				</figure>
+
+				<figure class="gallery-slide">
+					<img src="../images/anna/screenshot-4.png"
+						alt="Image of Character Tabs"
+						width="1280" height="720" loading="lazy">
+					<figcaption>Keep track of who could be the potential witness!</figcaption>
+				</figure>
+
+				<figure class="gallery-slide">
+					<img src="../images/anna/screenshot-5.png"
+						alt="Find evidence!"
+						width="1280" height="720" loading="lazy">
+					<figcaption>Evidence can be lurking anywhere...</figcaption>
+				</figure>
+
+				<figure class="gallery-slide">
+					<img src="../images/anna/screenshot-6.png"
+						alt="Witness Testimony"
+						width="1280" height="720" loading="lazy">
+					<figcaption>Test your lawyer skills in Witness Testimony!</figcaption>
+				</figure>
+
+				</div>
+
+				<button class="gallery-btn gallery-prev" type="button" aria-label="Previous image">‹</button>
+				<button class="gallery-btn gallery-next" type="button" aria-label="Next image">›</button>
+			</div>
+
+			<p class="gallery-count" aria-live="polite">1 / 3</p>
 		</section>
 
 		<section>
-			<h2>Media</h2>
-			<div class="video-embed">
-				<iframe src="https://drive.google.com/file/d/1ey01BkCB9JtTkOQnBi2KDCuflu6Pia-W/view"
-						title="Gameplay trailer for the Ace Attorney spinoff"
-						loading="lazy" allowfullscreen></iframe>
-			</div>
-			</section>
-
-			<section>
 			<h2>Links</h2>
 			<ul class="project-links">
 				<li><a href="https://darrenma16.itch.io/" target="_blank" rel="noopener">Play on itch.io</a></li>
-				<li><a href="https://github.com/darrenma16/REPO-NAME" target="_blank" rel="noopener">Source code</a></li>
+				<li><a href="https://github.com/xSpr0ut/AceAttorneyGameDevFinal" target="_blank" rel="noopener">Source code</a></li>
 			</ul>
 		</section>
 
@@ -145,6 +210,7 @@
 	</main>
 
 	<script src="../js/theme.js"></script>
+	<script src="../js/gallery.js"></script>
 </body>
 
 </html>

@@ -273,6 +273,88 @@ a:focus-visible { color: var(--accent-hover); }
   border-radius: 8px;
 }
 
+/* Spacing between major sections */
+.project-page section { margin-top: 3rem; }
+
+/* Subheadings (Dialogue & Narrative Architecture, etc.) */
+.project-page h3 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.15rem;
+  color: var(--accent-text);
+}
+
+.project-page h3::before {
+  content: "// ";
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+/* Comfortable reading width */
+.project-page section p { max-width: 70ch; }
+
+/* Custom bullets (skips the tag pills and link list) */
+.project-page section ul:not(.project-tags):not(.project-links) {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+
+.project-page section ul:not(.project-tags):not(.project-links) li {
+  position: relative;
+  margin-bottom: 0.75rem;
+  padding-left: 1.5rem;
+}
+
+.project-page section ul:not(.project-tags):not(.project-links) li::before {
+  content: "›";
+  position: absolute;
+  left: 0.2rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Nested bullets */
+.project-page section ul ul { margin: 0.6rem 0 0.25rem; }
+
+.project-page section ul ul li::before {
+  content: "–";
+  opacity: 0.7;
+}
+
+/* Bold lead-ins like "Custom Ink tag parsing:" */
+.project-page strong { color: var(--accent-text); }
+
+/* Inline code: #expression, #bg, class names */
+.project-page code {
+  padding: 0.1em 0.45em;
+  font-family: var(--font);
+  font-size: 0.9em;
+  color: var(--accent-text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+/* Code blocks (for C# snippets) */
+.project-page pre {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  line-height: 1.5;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+}
+
+.project-page pre code {
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: none;
+  border: 0;
+}
+
 .project-facts dt { font-size: 0.8rem; opacity: 0.75; text-transform: uppercase; }
 .project-facts dd { margin: 0; font-weight: 700; }
 
@@ -410,6 +492,85 @@ a:focus-visible { color: var(--accent-hover); }
   color: var(--accent-text);
   font-weight: 700;
   border-bottom-color: var(--accent);
+}
+
+/* Photo Gallery */
+.gallery { position: relative; margin-top: 1.5rem; }
+
+.gallery-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* old Edge/IE */
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;                /* Chrome, Safari, newer Edge */
+}
+
+.gallery-slide {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.gallery-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.gallery-slide figcaption {
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  border-top: 2px solid var(--border);
+}
+
+.gallery-btn {
+  position: absolute;
+  top: calc(50% - 1.5rem);
+  transform: translateY(-50%);
+  width: 2.75rem;
+  height: 2.75rem;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease, opacity 0.2s ease;
+}
+
+.gallery-prev { left: 0.75rem; }
+.gallery-next { right: 0.75rem; }
+
+.gallery-btn:hover,
+.gallery-btn:focus-visible {
+  color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.gallery-btn:disabled { opacity: 0.3; cursor: default; }
+
+.project-page .gallery-count {
+  max-width: none;          /* overrides the 70ch cap on section paragraphs */
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-track { scroll-behavior: auto; }
 }
 
 /* Tablet and Larger */
