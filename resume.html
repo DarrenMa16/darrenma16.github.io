@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resume | Darren Ma</title>
-  <meta name="description" content="Resume of Darren Ma, game design and computer science student at NYU.">
+  <meta name="description" content="Resume of Darren Ma, gameplay and systems programmer and game design and computer science student at NYU.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,6 @@
 </head>
 
 <body>
-	<body>
 	<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"
 		style="position:absolute" aria-hidden="true">
 
@@ -97,9 +96,10 @@
 			<ul>
 				<li><a href="index.html">Home</a></li>
 				<li class="has-dropdown">
-					<a href="../index.html#projects">Projects</a>
-					<button class="dropdown-toggle" ...>▾</button>
+					<a href="index.html#projects">Projects</a>
+					<button class="dropdown-toggle" aria-expanded="false" aria-controls="projects-menu">▾</button>
 					<ul class="dropdown" id="projects-menu">
+						<li><a href="projects/cutthroat-couture.html">Cutthroat Couture</a></li>
 						<li><a href="projects/anna-nguyen.html">Anna Nguyen</a></li>
 						<li><a href="projects/light-at-dusk.html">Light At Dusk</a></li>
 					</ul>
@@ -111,10 +111,10 @@
 
   	<main class="resume-page">
     	<h1>Resume</h1>
-    	<p class="tagline">Game Design &amp; Developer</p>
+    	<p class="tagline">Gameplay &amp; Systems Programmer</p>
 
     	<div class="resume-actions">
-      		<a class="btn" href="files/Darren_Ma_Resume.pdf" download="Darren_Ma_Resume.pdf">
+      		<a class="btn" href="files/DarrenMa_Resume.pdf" download="Darren_Ma_Resume.pdf">
         	Download PDF
       		</a>
     	</div>
@@ -129,6 +129,7 @@
 					<li><a href="mailto:darren.hl.ma@gmail.com">darren.hl.ma@gmail.com</a></li>
 					<li><a href="https://darrenma16.itch.io/" target="_blank" rel="noopener">darrenma16.itch.io</a></li>
 					<li><a href="https://github.com/DarrenMa16" target="_blank" rel="noopener">github.com/DarrenMa16</a></li>
+					<li><a href="https://www.linkedin.com/in/darren-ma-b28ab3247/" target="_blank" rel="noopener">LinkedIn</a></li>
 				</ul>
 			</section>
 
@@ -142,19 +143,20 @@
 					<li>GameMaker</li>
 				</ul>
 
-				<h3>Languages</h3>
+				<h3>Programming Languages</h3>
 				<ul class="plain-list">
-					<li><strong>Proficient:</strong> C#, Java</li>
-					<li><strong>Familiar:</strong> C, C++, Python, Swift, JavaScript, HTML/CSS, GML</li>
+					<li><strong>Proficient:</strong> C#, C</li>
+					<li><strong>Familiar:</strong> C++, Python, Java, JavaScript, HTML/CSS</li>
 				</ul>
 
 				<h3>Tools &amp; Software</h3>
 				<ul class="plain-list">
+					<li>Unity Shader Graph</li>
+					<li>Ink</li>
 					<li>Git</li>
 					<li>Diversion</li>
 					<li>GitKraken</li>
 					<li>VSCode</li>
-					<li>Aseprite</li>
 				</ul>
 			</section>
 
@@ -175,13 +177,12 @@
 				<article class="resume-item">
 					<div class="resume-head">
 					<h3>New York University, Tisch School of the Arts</h3>
-					<p class="resume-dates">2024 – 2028</p>
+					<p class="resume-dates">Expected May 2028</p>
 					</div>
-					<p class="resume-sub">BFA in Game Design | BA in Computer Science | Minor in Business Studies</p>
+					<p class="resume-sub">BFA in Game Design | BA in Computer Science | Minors in Business Studies</p>
 					<p class="resume-sub">GPA: 3.6 / 4.0</p>
 					<p><strong>Relevant Coursework:</strong></p>
-					<p>Basic Algorithms, Operating Systems, Data Structures,
-					Computer System Organisation, Discrete Math, Game Development</p>
+					<p>Basic Algorithms, Operating Systems, Data Structures, Discrete Math</p>
 				</article>
 			</section>
 
@@ -190,14 +191,25 @@
 
 				<article class="resume-item">
 					<div class="resume-head">
-					<h3>Not A Dating Sim <span class="resume-note">(Psychological Horror, Visual Novel Game)</span></h3>
-					<p class="resume-dates">2026 – Present</p>
+					<h3><a href="projects/cutthroat-couture.html">Cutthroat Couture</a> <span class="resume-note">(Dress-Up Game)</span></h3>
+					<p class="resume-dates">Nov – Dec 2026</p>
 					</div>
-					<p class="resume-sub">Lead Programmer | Unity, C#, Inky, GitHub</p>
+					<p class="resume-sub">Lead Systems &amp; Gameplay Programmer | Team of 4 | Unity, C#, Ink</p>
 					<ul>
-					<li>Utilized the Inky narrative scripting extension to drive multi-ending branching storyline logic and dynamic variable tracking systems.</li>
-					<li>Collaborated closely with the art director to create intuitive and user-friendly UI/UX.</li>
-					<li>Programmed core interactive gameplay systems, including a responsive drink-pouring mechanic.</li>
+					<li>Built a modular C# inventory system managing 70+ clothing items, with equipping, saving, sorting, and search.</li>
+					<li>Designed a roguelike outfit scoring system and tied it to Ink narrative state to unlock new item catalogues through story progress.</li>
+					</ul>
+				</article>
+
+				<article class="resume-item">
+					<div class="resume-head">
+					<h3><a href="projects/light-at-dusk.html">Light At Dusk</a> <span class="resume-note">(Narrative Walking Simulator)</span></h3>
+					<p class="resume-dates">Oct – Nov 2026</p>
+					</div>
+					<p class="resume-sub">Programmer &amp; Project Manager | Team of 4 | Unity, C#, Shader Graph</p>
+					<ul>
+					<li>Built an optimized procedural grass shader (wind sway, gradient shading) that held 100 FPS in dense outdoor scenes.</li>
+					<li>Architected scene transitions, timed events, and a dialogue system, while leading sprint planning and code integration.</li>
 					</ul>
 				</article>
 
@@ -206,29 +218,16 @@
 					<h3><a href="projects/anna-nguyen.html">Anna Nguyen: An Ace Attorney Spin-Off</a></h3>
 					<p class="resume-dates">Nov – Dec 2025</p>
 					</div>
-					<p class="resume-sub">Lead Programmer | Unity, C#, Inky, GitHub</p>
+					<p class="resume-sub">Lead Programmer | Team of 4 | Unity, C#, Ink</p>
 					<ul>
-					<li>Replicated complex UI and game state architecture inspired by the <em>Phoenix Wright: Ace Attorney</em> game series, engineering a custom backend system for witness testimonies, cross-examination logic, and interactive evidence presentation.</li>
-					<li>Built a scalable inventory / evidence system to track clues, variables, and deduction states across multi-stage investigative loops.</li>
-					<li>Facilitated Git version control management, code reviews, and merge conflict resolution within a multidisciplinary student team.</li>
+					<li>Engineered testimony, cross-examination, and evidence-presentation systems modeled on the Ace Attorney series.</li>
+					<li>Built an evidence and deduction-tracking system across multi-stage investigations.</li>
 					</ul>
 				</article>
 			</section>
 
 			<section>
 				<h2>Work Experience</h2>
-
-				<article class="resume-item">
-					<div class="resume-head">
-					<h3>Freelance Photographer</h3>
-					<p class="resume-dates">2022 – Present</p>
-					</div>
-					<p class="resume-sub">Digital Marketing Creator</p>
-					<ul>
-					<li>Captured professional photography at various organizational and private events.</li>
-					<li>Delivered high-quality photo galleries used in digital platforms, newsletters, and social media to increase audience engagement.</li>
-					</ul>
-				</article>
 
 				<article class="resume-item">
 					<div class="resume-head">
@@ -239,7 +238,7 @@
 					<ul>
 					<li>Led end-to-end video production, including storyboarding, filming, and editing, distributed to over 100 clients.</li>
 					<li>Redesigned <em>Amazon</em> storefront layouts, improving brand presentation and user conversion rates.</li>
-					<li>Managed and executed targeted Amazon PPC advertising campaigns through keyword research, bid optimization, and performance analysis to maximize ROAS.</li>
+					<li>Managed and executed targeted Amazon PPC advertising campaigns through keyword research, bid optimization, and performance analysis to maximize return on ad spend (ROAS).</li>
 					</ul>
 				</article>
 			</section>
@@ -249,4 +248,4 @@
 
   <script src="js/theme.js"></script>
 </body>
-</html> 
+</html>
