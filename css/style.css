@@ -578,7 +578,8 @@ main {
 
 .project-desc {
   margin: 0 0 1.25rem;
-  font-size: 0.92rem;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
   color: var(--text-muted);
 }
 
@@ -650,6 +651,7 @@ main {
 
 .footer-card p {
   margin: 0;
+  font-family: var(--font-mono);
   color: var(--text-muted);
   max-width: 54ch;
   font-size: 0.95rem;
@@ -828,6 +830,14 @@ main {
 .resume-item ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
 .resume-item li { margin-bottom: 0.4rem; }
 
+.resume-gpa,
+.resume-coursework {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
 /* Photo Gallery */
 .gallery { position: relative; margin-top: 1.5rem; }
 
@@ -899,6 +909,18 @@ main {
   font-size: 0.9rem;
 }
 
+/* Misc Effects */
+.terminal-cursor {
+    display: inline-block;
+    margin-left: 0.05em;
+    animation: cursor-blink 1.05s steps(1, end) infinite;
+  }
+
+  @keyframes cursor-blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+
 /* ==========================================================================
    8. RESPONSIVE BREAKPOINTS & PRINT
    ========================================================================== */
@@ -953,7 +975,8 @@ main {
 
 @media (prefers-reduced-motion: reduce) {
   html, .gallery-track { scroll-behavior: auto; }
-  .status-pulse { animation: none; }
+  .status-pulse,
+  .terminal-cursor { animation: none; opacity: 1; }
 }
 
 @media print {
