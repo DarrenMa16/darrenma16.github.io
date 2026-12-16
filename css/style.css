@@ -921,6 +921,90 @@ main {
     50%, 100% { opacity: 0; }
   }
 
+  /* Text + image rows */
+.feature-row {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  margin-top: 2.5rem;
+}
+
+/* Cancel the h3's top margin so text lines up with the image */
+.feature-text > :first-child { margin-top: 0; }
+.feature-text > :last-child  { margin-bottom: 0; }
+
+.feature-media { margin: 0; }
+
+.feature-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.feature-media figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.feature-media figcaption::before {
+  content: "// ";
+  color: var(--accent);
+}
+
+.loop-steps {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loop-steps figure { margin: 0; }
+
+.loop-steps img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.loop-steps figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.loop-step {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.loop-steps + .video-embed {
+  margin-top: 3rem;
+}
+
+/* Embeded Video */
+.video-embed video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
 /* ==========================================================================
    8. RESPONSIVE BREAKPOINTS & PRINT
    ========================================================================== */
@@ -971,6 +1055,15 @@ main {
       display: block;
     }
   }
+
+  .feature-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  .feature-row--reverse .feature-media { order: -1; }
+
+  .loop-steps { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

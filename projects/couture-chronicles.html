@@ -147,57 +147,123 @@
     </section>
 
     <section class="resume-card">
+      <h2>Gameplay Loop</h2>
+
+      <ol class="loop-steps">
+        <li>
+          <figure>
+            <img src="/images/couture/couture-catalogue.png"
+                alt="Catalogue screen showing brand clothing items with filters"
+                width="1280" height="720" loading="lazy">
+            <figcaption>
+              <span class="loop-step">01 Browse</span>
+                Browse brand catalogues and preview items on mannequins 
+                before committing to an exclusive brand deal.
+            </figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="/images/couture/couture-dressup.png"
+                alt="Dress-up screen with an outfit equipped on the character"
+                width="1280" height="720" loading="lazy">
+            <figcaption>
+              <span class="loop-step">02 Style</span>
+                Build an outfit that not only fits within budget but also matches the given theme 
+                for the event Estelle will attend.
+            </figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="/images/couture-scoring.png"
+                alt="Scoring screen showing style, theme, and budget results"
+                width="1280" height="720" loading="lazy">
+            <figcaption>
+              <span class="loop-step">03 Score</span>
+                The higher you score, the more likely Estelle will hire you to become her stylist.
+            </figcaption>
+          </figure>
+        </li>
+      </ol>
+    </section>
+
+    <section class="resume-card">
+      <h2>Dress Up Demo</h2>
+      <!-- Dress Up Gameplay Loop Video -->
+      <div class="video-embed">
+        <video controls preload="none" playsinline
+              poster="/images/couture/demo-poster.png">
+          <source src="/videos/couture-demo.mp4" type="video/mp4">
+          Your browser doesn't support video.
+        </video>
+      </div>
+    </section>
+
+    <section class="resume-card">
       <h2>Technical Breakdown</h2>
 
-      <h3>Inventory &amp; Wardrobe System</h3>
-      <p>
-        To keep a large clothing catalogue manageable for both players and the team, I built a modular inventory around data-driven item definitions using ScriptableObjects:
-      </p>
-      <ul>
-        <li><strong>Item management:</strong> Supports equipping, swapping, and saving outfits across categories such as tops, bottoms, and accessories.</li>
-        <li><strong>Sorting &amp; search:</strong> Players can filter and search 70+ items by category, brand, clothing type, and more, keeping the wardrobe usable as catalogues grow.</li>
-        <li><strong>Extensibility:</strong> Items and brands are defined as ScriptableObject data rather than hard-coded, so new clothing can be added to the catalogue without rewriting inventory logic.</li>
-      </ul>
-
-      <h3>Roguelike Scoring System</h3>
-      <p>
-        The scoring system turns outfit choices into strategic decisions:
-      </p>
-      <ul>
-        <li><strong>Multi-factor evaluation:</strong> Each outfit is scored on style matching, theme fit, and budgeting.</li>
-        <li><strong>Roguelike progression:</strong> Players face rising score targets across rounds, so each styling choice balances short-term points against long-term strategy.</li>
-      </ul>
-
-      <h3>Brand System &amp; Narrative Integration</h3>
-      <p>
-        I connected the gameplay systems to the story so progression feels earned:
-      </p>
-      <ul>
-        <li><strong>Brand catalogues:</strong> Players call fashion brands and answer trivia to unlock new item catalogues.</li>
-        <li><strong>Narrative state tracking:</strong> C# reads Ink variables so story progress gates which catalogues are available.</li>
-      </ul>
-    </section>
-
-    <!-- Optional Gallery Section (Uncomment when ready; update aria-label to Cutthroat Couture)
-    <section class="resume-card">
-      <h2>Media</h2>
-      <div class="gallery" role="group" aria-roledescription="carousel"
-           aria-label="Cutthroat Couture screenshots">
-        <div class="gallery-track" tabindex="0">
-          <figure class="gallery-slide">
-            <img src="../images/cutthroat/screenshot-1.png"
-                 alt="Gameplay screenshot"
-                 width="1280" height="720">
-            <figcaption>Styling interface and outfit scoring.</figcaption>
-          </figure>
+      <!-- Row 1: image on the right -->
+      <div class="feature-row">
+        <div class="feature-text">
+          <h3>Inventory &amp; Wardrobe System</h3>
+          <p>
+            To keep a large clothing catalogue manageable for both players and the team, I built a modular inventory around data-driven item definitions using ScriptableObjects:
+          </p>
+          <ul>
+            <li><strong>Item management:</strong> Supports equipping, swapping, and saving outfits across categories such as tops, bottoms, and accessories.</li>
+            <li><strong>Sorting &amp; search:</strong> Players can filter and search 70+ items by category, brand, clothing type, and more, keeping the wardrobe usable as catalogues grow.</li>
+            <li><strong>Extensibility:</strong> Items and brands are defined as ScriptableObject data rather than hard-coded, so new clothing can be added to the catalogue without rewriting inventory logic.</li>
+          </ul>
         </div>
-        <button class="gallery-btn gallery-prev" type="button" aria-label="Previous image">‹</button>
-        <button class="gallery-btn gallery-next" type="button" aria-label="Next image">›</button>
+        <figure class="feature-media">
+          <img src="/images/couture/inventory.png"
+              alt="Wardrobe screen showing clothing items filtered by category"
+              width="1280" height="720" loading="lazy">
+          <figcaption>Wardrobe with category, brand, and search filters</figcaption>
+        </figure>
       </div>
-      <p class="gallery-count" aria-live="polite">1 / 1</p>
-    </section>
-    -->
 
+      <!-- Row 2: image on the left (desktop) -->
+      <div class="feature-row feature-row--reverse">
+        <div class="feature-text">
+          <h3>Roguelike Scoring System</h3>
+          <p>
+            The scoring system turns outfit choices into strategic decisions:
+          </p>
+          <ul>
+            <li><strong>Multi-factor evaluation:</strong> Each outfit is scored on style matching, theme fit, and budgeting.</li>
+            <li><strong>Roguelike progression:</strong> Players face rising score targets across rounds, so each styling choice balances short-term points against long-term strategy.</li>
+          </ul>
+        </div>
+        <figure class="feature-media">
+          <img src="/images/couture/scoring.png"
+              alt="Outfit score breakdown showing style, theme, and budget results"
+              width="1280" height="720" loading="lazy">
+          <figcaption>Score breakdown after a styling round</figcaption>
+        </figure>
+      </div>
+
+      <!-- Row 3: image on the right -->
+      <div class="feature-row">
+        <div class="feature-text">
+          <h3>Brand System &amp; Narrative Integration</h3>
+          <p>
+            I connected the gameplay systems to the story so progression feels earned:
+          </p>
+          <ul>
+            <li><strong>Brand catalogues:</strong> Players call fashion brands and answer trivia to unlock new item catalogues.</li>
+            <li><strong>Narrative state tracking:</strong> C# reads Ink variables so story progress gates which catalogues are available.</li>
+          </ul>
+        </div>
+        <figure class="feature-media">
+          <img src="/images/couture/phonecall.png"
+              alt="Brand phone call trivia screen unlocking a new catalogue"
+              width="1280" height="720" loading="lazy">
+          <figcaption>Trivia call that unlocks a brand catalogue</figcaption>
+        </figure>
+      </div>
+    </section>
     <section class="resume-card">
       <h2>Links</h2>
       <ul class="project-links">
