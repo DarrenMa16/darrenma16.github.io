@@ -1005,6 +1005,92 @@ main {
   background: #000;
 }
 
+.video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  padding: 0;
+  color: var(--bg);
+  background: var(--accent);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 6px var(--accent-glow);
+  transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.video-play svg {
+  width: 2rem;
+  height: 2rem;
+  margin-left: 0.2rem;   /* optically centers the triangle */
+}
+
+.video-play:hover,
+.video-play:focus-visible {
+  background: var(--accent-hover);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.video-play[hidden] { display: none; }
+
+.video-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* Show while hovering, focusing a control, or paused */
+.video-embed:hover .video-bar,
+.video-embed:focus-within .video-bar,
+.video-embed.is-paused .video-bar { opacity: 1; }
+
+/* Touch screens have no hover, so keep it visible */
+@media (hover: none) {
+  .video-bar { opacity: 1; }
+}
+
+.video-bar button {
+  padding: 0.2rem 0.4rem;
+  font: inherit;
+  font-size: 1rem;
+  color: #fff;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.video-bar button:hover,
+.video-bar button:focus-visible { color: var(--accent-hover); }
+
+.video-time {
+  min-width: 3ch;
+  font-size: 0.8rem;
+  color: #fff;
+}
+
+.video-seek {
+  flex: 1;
+  height: 4px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
 /* ==========================================================================
    8. RESPONSIVE BREAKPOINTS & PRINT
    ========================================================================== */
