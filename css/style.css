@@ -890,6 +890,18 @@ main {
   border: 0;
 }
 
+.video-embed video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+}
+
+/* A video wrapper should follow the video's own shape, not a fixed 16:9 */
+.video-embed:has(video) {
+  aspect-ratio: auto;
+}
+
 /* Links and page navigation */
 .project-links {
   display: flex;
