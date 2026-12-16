@@ -242,28 +242,56 @@
       <p class="gallery-count" aria-live="polite">1 / 6</p>
     </section>
 
-    <section class="resume-card">
-      <h2>Links</h2>
-      <ul class="project-links">
-        <li>
-          <a href="https://xsprout.itch.io/anna-nguyen" target="_blank" rel="noopener">
-            <svg fill="currentColor" aria-hidden="true"><use href="#icon-itchio"/></svg>
-            Play on itch.io
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/xSpr0ut/AceAttorneyGameDevFinal" target="_blank" rel="noopener">
-            <svg fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
-            Source code
-          </a>
-        </li>
-      </ul>
-    </section>
+    <h2>Links</h2>
+    <div class="play-cards">
+      <a class="play-card" href="https://xsprout.itch.io/anna-nguyen" target="_blank" rel="noopener">
+        <span class="play-card-icon" aria-hidden="true">
+          <svg fill="currentColor"><use href="#icon-itchio"/></svg>
+        </span>
+        <span class="play-card-text">
+          <span class="play-card-title">Anna Nguyen Ace Attorney Spinoff</span>
+          <span class="play-card-meta">Play free on itch.io</span>
+        </span>
+        <span class="play-card-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="play-card" href="https://github.com/xSpr0ut/AceAttorneyGameDevFinal" target="_blank" rel="noopener">
+        <span class="play-card-icon" aria-hidden="true">
+          <svg fill="currentColor"><use href="#icon-github"/></svg>
+        </span>
+        <span class="play-card-text">
+          <span class="play-card-title">Github</span>
+          <span class="play-card-meta">View source</span>
+        </span>
+        <span class="play-card-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
 
     <!-- Navigation between projects -->
     <nav class="project-nav" aria-label="Project navigation">
-      <a href="couture-chronicles.html">← Previous: Cutthroat Couture</a>
-      <a href="light-at-dusk.html">Next: Light At Dusk →</a>
+      <div class="term-bar" aria-hidden="true">
+        <span class="term-dots"><i></i><i></i><i></i></span>
+        <span class="term-title">project-nav — zsh</span>
+      </div>
+
+      <ul class="term-body">
+        <li>
+          <a href="couture-chronicles.html" aria-label="Previous: Couture Chronicles">
+            <span class="term-prompt" aria-hidden="true">$</span>
+            <span class="term-cmd" aria-hidden="true">open</span>
+            <span class="term-arg" aria-hidden="true">couture chronicles</span>
+            <span class="term-hint" aria-hidden="true"># previous project</span>
+          </a>
+        </li>
+        <li>
+          <a href="light-at-dusk.html" aria-label="Next project: Light At Dusk">
+            <span class="term-prompt" aria-hidden="true">$</span>
+            <span class="term-cmd" aria-hidden="true">open</span>
+            <span class="term-arg" aria-hidden="true">light at dusk</span>
+            <span class="term-hint" aria-hidden="true"># next project</span>
+          </a>
+        </li>
+      </ul>
     </nav>
   </main>
 

@@ -183,6 +183,88 @@ main {
   background: var(--accent-glow);
 }
 
+/* Terminal title bar (hidden on phones, shown from 768px) */
+/* .term-bar {
+  display: none;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.term-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.4rem 1.5rem;
+}
+
+.term-dots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.term-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.term-dots i:nth-child(1) { opacity: 0.35; }
+.term-dots i:nth-child(2) { opacity: 0.65; }
+
+/* Nav links as commands */
+.site-nav a {
+  display: block;
+  padding: 0.45rem 0.85rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+/* "$" prompt before each top-level link (screen readers skip it where supported) */
+.site-nav > ul > li > a::before {
+  content: "$ ";
+  content: "$ " / "";
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--text);
+  background: var(--accent-glow);
+}
+
+.site-nav a[aria-current] {
+  color: var(--accent-text);
+  font-weight: 700;
+  background: var(--accent-glow);
+} */
+
+/* Blinking block cursor on hover or focus */
+.site-nav > ul > li > a:hover::after,
+.site-nav > ul > li > a:focus-visible::after {
+  content: "▋";
+  content: "▋" / "";
+  margin-left: 0.15ch;
+  color: var(--accent);
+  animation: cursor-blink 1.05s steps(1, end) infinite;
+}
+
+/* Dropdown items look like file paths */
+.dropdown a::before {
+  content: "./";
+  content: "./" / "";
+  color: var(--text-muted);
+}
+
 /* Projects dropdown */
 .has-dropdown {
   position: relative;
@@ -267,6 +349,68 @@ main {
   box-shadow: 0 0 12px var(--accent-glow);
 }
 
+
+.project-nav {
+  display: grid;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.project-nav-link:hover,
+.project-nav-link:focus-visible {
+  color: var(--text);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--accent-glow);
+}
+
+.project-nav-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.project-nav-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.project-nav-title {
+  font-weight: 700;
+}
+
+.project-nav-arrow {
+  font-size: 1.4rem;
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.project-nav-link:hover .project-nav-arrow:first-child { transform: translateX(-3px); }
+.project-nav-link:hover .project-nav-arrow:last-child  { transform: translateX(3px); }
+
+/* The "next" card keeps its text right-aligned beside the arrow */
+.project-nav-link--next {
+  justify-content: space-between;
+  text-align: right;
+}
 
 /* ==========================================================================
    4. HOMEPAGE HERO
@@ -941,14 +1085,84 @@ main {
   flex-shrink: 0;
 }
 
+/* Terminal-style project navigation */
 .project-nav {
+  margin-top: 3rem;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+}
+
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.term-dots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.term-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.term-dots i:nth-child(1) { opacity: 0.35; }
+.term-dots i:nth-child(2) { opacity: 0.65; }
+
+.term-body {
+  margin: 0;
+  padding: 0.4rem 0;
+  list-style: none;
+}
+
+.term-body a {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
+  align-items: baseline;
+  gap: 0 0.6ch;
+  padding: 0.75rem 1rem;
+  font-size: 0.92rem;
+  color: var(--text);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.term-body a:hover,
+.term-body a:focus-visible {
+  color: var(--text);
+  background: var(--accent-glow);
+  border-left-color: var(--accent);
+}
+
+.term-prompt { color: var(--accent); font-weight: 700; }
+.term-cmd    { color: var(--accent-text); font-weight: 700; }
+
+.term-hint {
+  margin-left: auto;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* Blinking block cursor on the active line */
+.term-body a:hover .term-arg::after,
+.term-body a:focus-visible .term-arg::after {
+  content: "▋";
+  margin-left: 0.15ch;
+  color: var(--accent);
+  animation: cursor-blink 1.05s steps(1, end) infinite;
 }
 
 /* Blinking terminal cursor */
@@ -1039,6 +1253,64 @@ main {
 .lightbox-close:focus-visible {
   color: var(--accent-hover);
   border-color: var(--accent-hover);
+}
+
+.play-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.play-card {
+  display: flex;
+  flex: 1 1 18rem;
+  align-items: center;
+  gap: 1rem;
+  max-width: 28rem;
+  padding: 1rem 1.25rem;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.play-card:hover,
+.play-card:focus-visible {
+  color: var(--text);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--accent-glow);
+}
+
+.play-card svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.play-card:hover svg,
+.play-card:focus-visible svg {
+  color: var(--accent-hover);
+}
+
+.play-card-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.play-card-title {
+  font-weight: 700;
+}
+
+.play-card-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
 }
 
 
@@ -1286,6 +1558,8 @@ main {
     align-items: start;
   }
 
+  .term-bar { display: block; }
+
   /* Open the Projects dropdown on hover (mouse devices only) */
   @media (hover: hover) {
     .has-dropdown:hover .dropdown {
@@ -1305,6 +1579,16 @@ main {
     animation: none;
     opacity: 1;
   }
+
+  .term-body a:hover .term-arg::after,
+  .term-body a:focus-visible .term-arg::after {
+    animation: none;
+  }
+
+  /* .site-nav > ul > li > a:hover::after,
+  .site-nav > ul > li > a:focus-visible::after {
+    animation: none;
+  } */
 }
 
 @media print {
