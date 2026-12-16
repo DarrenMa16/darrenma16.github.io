@@ -686,7 +686,7 @@ main {
 }
 
 .project-page section p {
-  max-width: 70ch;
+  max-width: none;
 }
 
 .project-page h3 {
