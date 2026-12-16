@@ -776,6 +776,8 @@ main {
   border: 0;
 }
 
+.video-embed:fullscreen video { object-fit: contain; }
+
 .project-links { padding-left: 1.25rem; }
 
 .project-nav {
