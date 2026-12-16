@@ -702,7 +702,7 @@ main {
   opacity: 0.7;
 }
 
-.project-page section p { max-width: none; }
+.project-page section p { max-width: 70ch; }
 
 .project-page section ul:not(.project-tags):not(.project-links) {
   list-style: none;
